@@ -1,0 +1,148 @@
+.token-select {
+  position: relative;
+  margin-top: 12px;
+
+  &__label {
+    margin-bottom: 7px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  &__trigger {
+    width: 100%;
+    min-height: 50px;
+    padding: 8px 12px;
+    border: 1px solid #dbe3ef;
+    border-radius: 16px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+
+  &__selected {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    img {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+    }
+
+    strong {
+      font-size: 14px;
+      font-weight: 800;
+    }
+  }
+
+  &__chevron {
+    color: #94a3b8;
+    font-size: 22px;
+    transition: transform 160ms ease;
+
+    &.is-open {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__dropdown {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    padding: 8px;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.22);
+  }
+
+  &__search {
+    position: relative;
+
+    input {
+      width: 100%;
+      height: 52px;
+      padding: 0 44px 0 14px;
+      border: 2px solid #2563eb;
+      border-radius: 14px;
+      outline: none;
+      font-size: 18px;
+
+      &::placeholder {
+        color: #b8b8b8;
+      }
+    }
+
+    span {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #b8b8b8;
+      font-size: 24px;
+    }
+  }
+
+  &__menu {
+    max-height: 260px;
+    overflow-y: auto;
+    padding-top: 8px;
+  }
+
+  &__option {
+    width: 100%;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 12px;
+    background: white;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover,
+    &.is-selected {
+      background: #f1f5f9;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+
+    img {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+    }
+
+    span {
+      flex: 1;
+      display: grid;
+      gap: 2px;
+    }
+
+    strong {
+      font-size: 16px;
+    }
+
+    small,
+    em {
+      color: #64748b;
+      font-size: 12px;
+      font-style: normal;
+    }
+  }
+
+  &__empty {
+    padding: 16px;
+    color: #64748b;
+    text-align: center;
+  }
+}
